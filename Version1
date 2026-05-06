@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 8: Ethical Integrity in Training</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #1a2744;
+    --gold: #c8972a;
+    --cream: #faf8f4;
+    --warm-gray: #f2efe9;
+    --text: #2c2c2c;
+    --muted: #666;
+    --success: #2d7a4f;
+    --error: #b03030;
+    --border: #ddd6c8;
+    --blue-soft: #eef1f8;
+  }
+
+html { scroll-behavior: smooth; }
+
+body {
+font-family: ‘Source Sans 3’, sans-serif;
+background: var(–cream);
+color: var(–text);
+line-height: 1.7;
+min-height: 100vh;
+overflow-x: hidden;
+}
+
+/* ── SCROLL ANIMATIONS ── */
+.reveal {
+opacity: 0;
+transform: translateY(36px);
+transition: opacity 0.65s cubic-bezier(.4,0,.2,1), transform 0.65s cubic-bezier(.4,0,.2,1);
+}
+.reveal.visible {
+opacity: 1;
+transform: translateY(0);
+}
+.reveal-left {
+opacity: 0;
+transform: translateX(-32px);
+transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal-left.visible { opacity: 1; transform: translateX(0); }
+.reveal-right {
+opacity: 0;
+transform: translateX(32px);
+transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+.delay-1 { transition-delay: 0.1s; }
+.delay-2 { transition-delay: 0.2s; }
+.delay-3 { transition-delay: 0.3s; }
+.delay-4 { transition-delay: 0.4s; }
+
+/* ── PROGRESS STEPPER ── */
+.stepper {
+position: sticky;
+top: 0;
+z-index: 100;
+background: var(–navy);
+padding: 12px 24px;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 0;
+box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+}
+.step-item {
+display: flex;
+align-items: center;
+gap: 8px;
+opacity: 0.4;
+transition: opacity 0.4s;
+}
+.step-item.active { opacity: 1; }
+.step-item.done { opacity: 0.7; }
+.step-dot {
+width: 28px; height: 28px;
+border-radius: 50%;
+border: 2px solid rgba(255,255,255,0.3);
+color: rgba(255,255,255,0.5);
+font-size: 11px;
+font-weight: 700;
+display: flex; align-items: center; justify-content: center;
+transition: all 0.4s;
+flex-shrink: 0;
+}
+.step-item.active .step-dot {
+background: var(–gold);
+border-color: var(–gold);
+color: var(–navy);
+}
+.step-item.done .step-dot {
+background: var(–success);
+border-color: var(–success);
+color: white;
+font-size: 13px;
+}
+.step-label {
+font-size: 11px;
+font-weight: 600;
+color: rgba(255,255,255,0.6);
+letter-spacing: 0.5px;
+white-space: nowrap;
+transition: color 0.4s;
+}
+.step-item.active .step-label { color: white; }
+.step-connector {
+width: 32px; height: 2px;
+background: rgba(255,255,255,0.15);
+margin: 0 4px;
+flex-shrink: 0;
+position: relative;
+overflow: hidden;
+}
+.step-connector-fill {
+position: absolute;
+left: 0; top: 0; bottom: 0;
+width: 0%;
+background: var(–gold);
+transition: width 0.6s ease;
+}
+@media (max-width: 500px) {
+.step-label { display: none; }
+.step-connector { width: 18px; }
+}
+
+/* ── HERO ── */
+.hero {
+background: linear-gradient(135deg, #1a2744 0%, #2c3e6b 60%, #1a2744 100%);
+color: white;
+padding: 56px 40px 48px;
+text-align: center;
+position: relative;
+overflow: hidden;
+}
+.hero::before {
+content: ‘’;
+position: absolute; inset: 0;
+background: repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(200,151,42,0.04) 40px, rgba(200,151,42,0.04) 80px);
+}
+.hero-badge {
+display: inline-block;
+background: var(–gold);
+color: var(–navy);
+font-weight: 700;
+font-size: 11px;
+letter-spacing: 2px;
+text-transform: uppercase;
+padding: 5px 16px;
+border-radius: 20px;
+margin-bottom: 20px;
+position: relative;
+animation: fadeDown 0.7s ease both;
+}
+.hero h1 {
+font-family: ‘Playfair Display’, serif;
+font-size: clamp(28px, 5vw, 42px);
+font-weight: 700;
+line-height: 1.2;
+margin-bottom: 12px;
+position: relative;
+animation: fadeDown 0.7s 0.15s ease both;
+}
+.hero p {
+font-size: 16px;
+color: rgba(255,255,255,0.72);
+max-width: 520px;
+margin: 0 auto;
+font-weight: 300;
+position: relative;
+animation: fadeDown 0.7s 0.25s ease both;
+}
+.hero-line {
+width: 52px; height: 3px;
+background: var(–gold);
+margin: 18px auto 0;
+border-radius: 2px;
+animation: scaleIn 0.5s 0.35s ease both;
+}
+.hero-timing {
+display: flex;
+justify-content: center;
+gap: 10px;
+margin-top: 22px;
+position: relative;
+flex-wrap: wrap;
+animation: fadeDown 0.7s 0.4s ease both;
+}
+.timing-pill {
+background: rgba(255,255,255,0.1);
+border: 1px solid rgba(255,255,255,0.2);
+color: rgba(255,255,255,0.82);
+font-size: 12px;
+font-weight: 600;
+padding: 6px 14px;
+border-radius: 20px;
+letter-spacing: 0.5px;
+}
+
+@keyframes fadeDown {
+from { opacity: 0; transform: translateY(-16px); }
+to { opacity: 1; transform: translateY(0); }
+}
+@keyframes scaleIn {
+from { transform: scaleX(0); }
+to { transform: scaleX(1); }
+}
+
+/* ── LAYOUT ── */
+.page-content { max-width: 860px; margin: 0 auto; padding: 0 24px 60px; }
+
+.section-header { display: flex; align-items: center; gap: 14px; margin: 52px 0 22px; }
+.section-num {
+width: 38px; height: 38px;
+border-radius: 50%;
+background: var(–navy);
+color: white;
+font-weight: 700;
+font-size: 15px;
+display: flex; align-items: center; justify-content: center;
+flex-shrink: 0;
+box-shadow: 0 0 0 4px rgba(26,39,68,0.1);
+}
+.section-title { font-family: ‘Playfair Display’, serif; font-size: 22px; font-weight: 600; color: var(–navy); }
+.section-subtitle { font-size: 13px; color: var(–muted); margin-top: 2px; }
+
+/* ── LESSON ── */
+.lesson-card {
+background: white;
+border: 1px solid var(–border);
+border-radius: 14px;
+overflow: hidden;
+box-shadow: 0 2px 20px rgba(26,39,68,0.08);
+}
+.lesson-intro { background: var(–navy); color: white; padding: 24px 28px; }
+.lesson-intro-text { font-size: 15px; line-height: 1.85; color: rgba(255,255,255,0.88); font-weight: 300; }
+.lesson-intro-text strong { color: var(–gold); font-weight: 700; }
+
+.concept-grid { display: grid; grid-template-columns: 1fr 1fr; }
+.concept-block {
+padding: 24px 26px;
+border-right: 1px solid var(–border);
+border-bottom: 1px solid var(–border);
+background: white;
+transition: background 0.2s;
+}
+.concept-block:hover { background: #fdfcfa; }
+.concept-block:nth-child(2n) { border-right: none; }
+.concept-block:nth-child(3), .concept-block:nth-child(4) { border-bottom: none; }
+.concept-graphic {
+width: 52px; height: 52px;
+border-radius: 12px;
+margin-bottom: 14px;
+display: flex; align-items: center; justify-content: center;
+}
+.bg-gold { background: #fdf3e0; }
+.bg-blue { background: var(–blue-soft); }
+.bg-green { background: #e8f5ee; }
+.bg-red { background: #fdf0f0; }
+.concept-block h3 { font-family: ‘Playfair Display’, serif; font-size: 16px; font-weight: 600; color: var(–navy); margin-bottom: 8px; }
+.concept-block p { font-size: 13.5px; color: #444; line-height: 1.65; }
+
+.trust-visual { background: var(–warm-gray); border-top: 1px solid var(–border); padding: 28px 28px 24px; }
+.trust-visual-title { font-weight: 700; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(–navy); margin-bottom: 18px; text-align: center; }
+.pyramid { display: flex; flex-direction: column; align-items: center; gap: 5px; margin-bottom: 10px; }
+.pyramid-row {
+display: flex; align-items: center; justify-content: center;
+border-radius: 6px; color: white; font-weight: 600; font-size: 13px;
+text-align: center; padding: 11px 16px;
+transition: transform 0.2s, box-shadow 0.2s;
+cursor: default;
+}
+.pyramid-row:hover { transform: scale(1.03); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+.p-r1 { width: 90%; background: #1a2744; font-size: 14px; }
+.p-r2 { width: 72%; background: #2c4a7c; }
+.p-r3 { width: 54%; background: #c8972a; }
+.p-r4 { width: 36%; background: #e0b040; color: var(–navy); }
+.pyramid-caption { text-align: center; font-size: 12px; color: var(–muted); margin-top: 8px; font-style: italic; }
+
+.lesson-takeaway {
+background: var(–blue-soft);
+border-top: 1px solid var(–border);
+padding: 20px 28px;
+font-size: 14.5px;
+color: var(–navy);
+line-height: 1.75;
+}
+.lesson-takeaway strong { font-weight: 700; }
+
+/* ── VIDEO ── */
+.video-card { background: white; border: 1px solid var(–border); border-radius: 14px; overflow: hidden; box-shadow: 0 2px 20px rgba(26,39,68,0.08); }
+.video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; background: #0f1a30; }
+.video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+.video-meta {
+padding: 16px 22px;
+display: flex; align-items: center; justify-content: space-between;
+border-bottom: 1px solid var(–border);
+background: var(–warm-gray);
+}
+.video-meta-label { font-size: 12px; color: var(–muted); margin-bottom: 2px; }
+.video-meta-title { font-weight: 700; font-size: 15px; color: var(–navy); }
+.video-duration { background: var(–navy); color: white; font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 20px; white-space: nowrap; }
+.video-desc { padding: 22px 24px; background: white; }
+.video-desc p { font-size: 14.5px; color: var(–text); line-height: 1.8; }
+
+.integrity-scale { background: var(–warm-gray); border-radius: 10px; padding: 18px 20px; margin-top: 18px; }
+.scale-title-sm { font-weight: 700; font-size: 11px; color: var(–navy); margin-bottom: 14px; text-align: center; letter-spacing: 0.8px; text-transform: uppercase; }
+.scale-track { position: relative; height: 10px; border-radius: 5px; background: linear-gradient(to right, #b03030, #c8972a, #2d7a4f); margin-bottom: 6px; }
+.scale-track-marker { position: absolute; top: -4px; width: 18px; height: 18px; border-radius: 50%; background: white; border: 3px solid var(–navy); transform: translateX(-50%); left: 20%; }
+.scale-row-labels { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; margin-bottom: 14px; }
+.scale-row-labels .bad { color: var(–error); }
+.scale-row-labels .mid { color: var(–gold); }
+.scale-row-labels .good { color: var(–success); }
+.scale-examples { display: flex; gap: 10px; }
+.scale-ex { flex: 1; border-radius: 8px; padding: 12px 14px; font-size: 12.5px; line-height: 1.55; }
+.scale-ex.bad { background: #fdf0f0; border: 1px solid #f0c0c0; color: #7a2020; }
+.scale-ex.good { background: #eaf5ee; border: 1px solid #b2dfc2; color: #1a4a2a; }
+.scale-ex .ex-lbl { font-weight: 700; display: block; margin-bottom: 5px; font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; }
+
+/* ── QUIZ ── */
+.quiz-card { background: white; border: 1px solid var(–border); border-radius: 14px; padding: 28px 28px 24px; box-shadow: 0 2px 20px rgba(26,39,68,0.08); }
+.quiz-progress { display: flex; gap: 8px; margin-bottom: 28px; }
+.quiz-progress-dot { flex: 1; height: 4px; border-radius: 2px; background: var(–border); transition: background 0.3s; }
+.quiz-progress-dot.active { background: var(–gold); }
+.quiz-progress-dot.done { background: var(–navy); }
+.question-block { display: none; }
+.question-block.active { display: block; animation: slideIn 0.4s ease; }
+@keyframes slideIn {
+from { opacity: 0; transform: translateX(20px); }
+to { opacity: 1; transform: translateX(0); }
+}
+.question-number { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(–gold); margin-bottom: 8px; }
+.question-text { font-family: ‘Playfair Display’, serif; font-size: 19px; color: var(–navy); margin-bottom: 22px; line-height: 1.4; }
+.options-list { display: flex; flex-direction: column; gap: 10px; }
+.option-label {
+display: flex; align-items: flex-start; gap: 12px;
+padding: 14px 18px; border: 1.5px solid var(–border); border-radius: 10px;
+cursor: pointer; transition: all 0.18s; background: var(–warm-gray);
+}
+.option-label:hover { border-color: var(–navy); background: white; transform: translateX(3px); }
+.option-label input[type=“radio”] { display: none; }
+.option-radio {
+width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(–border);
+flex-shrink: 0; margin-top: 1px; display: flex; align-items: center; justify-content: center; transition: all 0.18s;
+}
+.option-label:has(input:checked) .option-radio { border-color: var(–navy); background: var(–navy); }
+.option-label:has(input:checked) .option-radio::after { content: ‘’; width: 7px; height: 7px; border-radius: 50%; background: white; }
+.option-label:has(input:checked) { border-color: var(–navy); background: var(–blue-soft); }
+.option-label.correct { border-color: var(–success) !important; background: #eaf5ee !important; }
+.option-label.incorrect { border-color: var(–error) !important; background: #fdf0f0 !important; }
+.option-text { font-size: 15px; line-height: 1.5; }
+.feedback-bubble { display: none; margin-top: 16px; padding: 13px 16px; border-radius: 8px; font-size: 14px; font-weight: 600; align-items: center; gap: 8px; }
+.feedback-bubble.show { display: flex; animation: popIn 0.3s ease; }
+@keyframes popIn { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.feedback-bubble.correct-fb { background: #eaf5ee; color: var(–success); border: 1px solid #b2dfc2; }
+.feedback-bubble.incorrect-fb { background: #fdf0f0; color: var(–error); border: 1px solid #f0c0c0; }
+.quiz-actions { display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(–border); }
+.btn { padding: 11px 28px; border-radius: 8px; font-size: 14px; font-weight: 600; font-family: ‘Source Sans 3’, sans-serif; cursor: pointer; border: none; transition: all 0.18s; }
+.btn-check { background: var(–navy); color: white; }
+.btn-check:hover { background: #253567; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(26,39,68,0.25); }
+.btn-check:disabled { background: #aaa; cursor: default; transform: none; box-shadow: none; }
+.btn-next { background: var(–gold); color: var(–navy); display: none; }
+.btn-next.show { display: inline-block; animation: popIn 0.3s ease; }
+.btn-next:hover { background: #d4a030; transform: translateY(-1px); }
+.quiz-results { display: none; text-align: center; padding: 20px 0 10px; }
+.quiz-results.show { display: block; animation: fadeIn 0.5s ease; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.score-circle {
+width: 100px; height: 100px; border-radius: 50%; background: var(–navy);
+color: white; display: flex; flex-direction: column;
+align-items: center; justify-content: center; margin: 0 auto 20px;
+box-shadow: 0 4px 24px rgba(26,39,68,0.3);
+animation: bounceIn 0.5s ease;
+}
+@keyframes bounceIn { 0% { transform: scale(0.5); } 70% { transform: scale(1.1); } 100% { transform: scale(1); } }
+.score-number { font-size: 30px; font-weight: 700; line-height: 1; }
+.score-label { font-size: 11px; letter-spacing: 1px; opacity: 0.7; }
+.results-msg { font-family: ‘Playfair Display’, serif; font-size: 20px; color: var(–navy); margin-bottom: 8px; }
+.results-sub { font-size: 14px; color: var(–muted); margin-bottom: 20px; }
+.btn-retry { background: var(–warm-gray); color: var(–navy); border: 1.5px solid var(–border); }
+.btn-retry:hover { background: var(–border); }
+
+/* ── SURVEY ── */
+.survey-card { background: white; border: 1px solid var(–border); border-radius: 14px; padding: 28px; box-shadow: 0 2px 20px rgba(26,39,68,0.08); }
+.survey-field { margin-bottom: 24px; }
+.survey-label { display: block; font-weight: 700; font-size: 14px; color: var(–navy); margin-bottom: 10px; }
+.survey-label span { color: var(–gold); }
+.star-rating { display: flex; gap: 6px; flex-direction: row-reverse; justify-content: flex-end; }
+.star-rating input { display: none; }
+.star-rating label { font-size: 30px; color: var(–border); cursor: pointer; transition: color 0.15s, transform 0.15s; }
+.star-rating label:hover { transform: scale(1.2); }
+.star-rating label:hover, .star-rating label:hover ~ label, .star-rating input:checked ~ label { color: var(–gold); }
+.s-row { display: flex; gap: 8px; }
+.s-labels { display: flex; justify-content: space-between; font-size: 12px; color: var(–muted); margin-top: 6px; }
+.s-row input[type=“radio”] { display: none; }
+.scale-btn { flex: 1; text-align: center; padding: 10px 4px; border: 1.5px solid var(–border); border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 600; color: var(–muted); background: var(–warm-gray); transition: all 0.15s; }
+.s-row input:checked + .scale-btn { background: var(–navy); border-color: var(–navy); color: white; }
+.scale-btn:hover { border-color: var(–navy); color: var(–navy); transform: translateY(-2px); }
+.survey-textarea { width: 100%; min-height: 90px; border: 1.5px solid var(–border); border-radius: 8px; padding: 12px 14px; font-family: ‘Source Sans 3’, sans-serif; font-size: 14px; color: var(–text); background: var(–warm-gray); resize: vertical; transition: border-color 0.15s, background 0.15s; }
+.survey-textarea:focus { outline: none; border-color: var(–navy); background: white; }
+.checkbox-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.check-label { display: flex; align-items: center; gap: 8px; padding: 9px 14px; border: 1.5px solid var(–border); border-radius: 8px; cursor: pointer; font-size: 13px; background: var(–warm-gray); transition: all 0.15s; }
+.check-label:hover { border-color: var(–navy); background: white; }
+.check-label input { accent-color: var(–navy); }
+.check-label:has(input:checked) { border-color: var(–navy); background: var(–blue-soft); font-weight: 700; }
+.survey-submit-row { margin-top: 28px; text-align: center; }
+.btn-submit { background: linear-gradient(135deg, var(–navy), #2c3e6b); color: white; padding: 14px 48px; font-size: 15px; border-radius: 10px; letter-spacing: 0.3px; }
+.btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,39,68,0.3); }
+.survey-success { display: none; text-align: center; padding: 40px 20px; }
+.survey-success.show { display: block; animation: fadeIn 0.5s ease; }
+.success-check { width: 70px; height: 70px; border-radius: 50%; background: #eaf5ee; border: 3px solid var(–success); display: flex; align-items: center; justify-content: center; font-size: 32px; margin: 0 auto 20px; color: var(–success); font-weight: 700; animation: bounceIn 0.5s ease; }
+.survey-success h3 { font-family: ‘Playfair Display’, serif; font-size: 22px; color: var(–navy); margin-bottom: 8px; }
+.survey-success p { color: var(–muted); font-size: 15px; }
+
+/* ── FOOTER ── */
+.page-footer { background: var(–navy); color: rgba(255,255,255,0.5); text-align: center; padding: 22px; font-size: 13px; margin-top: 40px; }
+.page-footer strong { color: var(–gold); }
+
+@media (max-width: 600px) {
+.hero { padding: 38px 20px 32px; }
+.page-content { padding: 0 16px 48px; }
+.concept-grid { grid-template-columns: 1fr; }
+.concept-block { border-right: none !important; border-bottom: 1px solid var(–border) !important; }
+.concept-block:last-child { border-bottom: none !important; }
+.quiz-card, .survey-card { padding: 18px; }
+.scale-btn { font-size: 12px; padding: 8px 2px; }
+.scale-examples { flex-direction: column; }
+}
+</style>
+
+</head>
+<body>
+
+<!-- STICKY STEPPER -->
+
+<div class="stepper" id="stepper">
+  <div class="step-item active" id="step-1">
+    <div class="step-dot">1</div>
+    <div class="step-label">Lesson</div>
+  </div>
+  <div class="step-connector"><div class="step-connector-fill" id="conn-1"></div></div>
+  <div class="step-item" id="step-2">
+    <div class="step-dot">2</div>
+    <div class="step-label">Video</div>
+  </div>
+  <div class="step-connector"><div class="step-connector-fill" id="conn-2"></div></div>
+  <div class="step-item" id="step-3">
+    <div class="step-dot">3</div>
+    <div class="step-label">Knowledge Check</div>
+  </div>
+  <div class="step-connector"><div class="step-connector-fill" id="conn-3"></div></div>
+  <div class="step-item" id="step-4">
+    <div class="step-dot">4</div>
+    <div class="step-label">Feedback</div>
+  </div>
+</div>
+
+<!-- HERO -->
+
+<div class="hero">
+  <div class="hero-badge">Module 8 of 9 &nbsp;|&nbsp; Leadership Training</div>
+  <h1>Ethical Integrity in Training</h1>
+  <p>Honesty, Trustworthiness, and Ethics as the foundation of credible leadership</p>
+  <div class="hero-line"></div>
+  <div class="hero-timing">
+    <div class="timing-pill">Step 1: Read the Lesson (2 min)</div>
+    <div class="timing-pill">Step 2: Watch the Video (2 min)</div>
+    <div class="timing-pill">Step 3: Knowledge Check (1 min)</div>
+  </div>
+</div>
+
+<div class="page-content">
+
+  <!-- SECTION 1: LESSON -->
+
+  <div class="section-header reveal" id="anchor-1">
+    <div class="section-num">1</div>
+    <div>
+      <div class="section-title">The Lesson</div>
+      <div class="section-subtitle">Read this before watching the video</div>
+    </div>
+  </div>
+
+  <div class="lesson-card reveal">
+    <div class="lesson-intro">
+      <div class="lesson-intro-text">
+        Trust is the foundation of leadership, and integrity is what holds it together. This module explores how leaders build or lose credibility through everyday choices. When a leader commits to <strong>honesty, accountability, and ethical decision-making</strong>, they create an environment where their team feels safe, respected, and motivated to do the right thing. When they do not, even small lapses can cause lasting damage to the team and the organization.
+      </div>
+    </div>
+
+```
+<div class="concept-grid">
+  <div class="concept-block reveal delay-1">
+    <div class="concept-graphic bg-gold">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+        <circle cx="14" cy="14" r="12" stroke="#c8972a" stroke-width="2"/>
+        <path d="M9 14l4 4 6-7" stroke="#c8972a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h3>Why Integrity Matters</h3>
+    <p>Integrity means doing the right thing even when no one is watching. For leaders, it is the foundation of credibility and long-term influence. A single lapse can erode trust that took years to build.</p>
+  </div>
+  <div class="concept-block reveal delay-2">
+    <div class="concept-graphic bg-blue">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+        <path d="M6 20c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="#1a2744" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="14" cy="9" r="4" stroke="#1a2744" stroke-width="2"/>
+        <path d="M2 20c0-3 2-5.5 5-6.5M26 20c0-3-2-5.5-5-6.5" stroke="#1a2744" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <h3>Building Trust</h3>
+    <p>Trust is earned through consistency of actions, transparency in communication, keeping commitments, demonstrating competence, and admitting mistakes openly. Personality alone does not build it.</p>
+  </div>
+  <div class="concept-block reveal delay-3">
+    <div class="concept-graphic bg-green">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+        <path d="M5 21h18M14 5v16M14 5l-4 4M14 5l4 4" stroke="#2d7a4f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="8" y="13" width="4" height="8" rx="1" fill="#e8f5ee" stroke="#2d7a4f" stroke-width="1.5"/>
+        <rect x="16" y="9" width="4" height="12" rx="1" fill="#e8f5ee" stroke="#2d7a4f" stroke-width="1.5"/>
+      </svg>
+    </div>
+    <h3>Ethical Decision-Making</h3>
+    <p>Ethical decisions require identifying who is affected, evaluating options against moral values, and making a principled choice even when it is uncomfortable or inconvenient to do so.</p>
+  </div>
+  <div class="concept-block reveal delay-4">
+    <div class="concept-graphic bg-red">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+        <path d="M14 4L4 22h20L14 4z" stroke="#b03030" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M14 12v5" stroke="#b03030" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="14" cy="19.5" r="1.2" fill="#b03030"/>
+      </svg>
+    </div>
+    <h3>Accountability</h3>
+    <p>Leaders are responsible for both their own actions and their team's outcomes, and must communicate results transparently. Accountability means ownership, not blame.</p>
+  </div>
+</div>
+
+<div class="trust-visual reveal">
+  <div class="trust-visual-title">The Foundation of Trustworthy Leadership</div>
+  <div class="pyramid">
+    <div class="pyramid-row p-r4">Influence</div>
+    <div class="pyramid-row p-r3">Credibility</div>
+    <div class="pyramid-row p-r2">Consistent Actions</div>
+    <div class="pyramid-row p-r1">Integrity and Honesty</div>
+  </div>
+  <div class="pyramid-caption">Each level depends on the one below it. Without integrity at the base, everything above becomes unstable.</div>
+</div>
+
+<div class="lesson-takeaway reveal">
+  <strong>The core lesson:</strong> Leaders set the standard for everyone around them. When we cut corners, hide mistakes, or misrepresent our abilities, we signal to our teams that this behavior is acceptable. If we expect trainees to follow policy and be transparent, we have to model that behavior ourselves first.
+</div>
+```
+
+  </div>
+
+  <!-- SECTION 2: VIDEO -->
+
+  <div class="section-header reveal" id="anchor-2">
+    <div class="section-num">2</div>
+    <div>
+      <div class="section-title">Video Example</div>
+      <div class="section-subtitle">Watch how integrity plays out in a real leadership moment</div>
+    </div>
+  </div>
+
+  <div class="video-card reveal">
+    <div class="video-wrapper">
+      <iframe src="https://www.youtube.com/embed/9eqze5JWNjY" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+    </div>
+    <div class="video-meta">
+      <div>
+        <div class="video-meta-label">Now Watching</div>
+        <div class="video-meta-title">A Leadership Integrity Example</div>
+      </div>
+      <div class="video-duration">Approx. 2 min</div>
+    </div>
+    <div class="video-desc">
+      <p>This video shows what it looks like when a leader chooses convenience over honesty. Michael admits to operating a forklift he was not certified to use. It is not a dramatic scandal. It is the kind of everyday moment that reveals whether a leader truly lives by the values they expect from their team. This video is included to show that integrity failures are not always obvious. They often show up quietly, in small decisions, when no one appears to be watching.</p>
+      <div class="integrity-scale reveal">
+        <div class="scale-title-sm">Where Does This Moment Fall on the Integrity Scale?</div>
+        <div class="scale-track"><div class="scale-track-marker"></div></div>
+        <div class="scale-row-labels">
+          <span class="bad">Integrity Failure</span>
+          <span class="mid">Gray Area</span>
+          <span class="good">Full Integrity</span>
+        </div>
+        <div class="scale-examples">
+          <div class="scale-ex bad">
+            <span class="ex-lbl">What Michael Did</span>
+            Operated equipment without proper certification and did not disclose it until confronted
+          </div>
+          <div class="scale-ex good">
+            <span class="ex-lbl">What Integrity Looks Like</span>
+            Acknowledging the limitation upfront, getting proper certification, and being transparent with the team
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: KNOWLEDGE CHECK -->
+
+  <div class="section-header reveal" id="anchor-3">
+    <div class="section-num">3</div>
+    <div>
+      <div class="section-title">Knowledge Check</div>
+      <div class="section-subtitle">3 questions based on what you just read and watched</div>
+    </div>
+  </div>
+
+  <div class="quiz-card reveal">
+    <div class="quiz-progress">
+      <div class="quiz-progress-dot active" id="dot-1"></div>
+      <div class="quiz-progress-dot" id="dot-2"></div>
+      <div class="quiz-progress-dot" id="dot-3"></div>
+    </div>
+
+```
+<div class="question-block active" id="q1">
+  <div class="question-number">Question 1 of 3</div>
+  <div class="question-text">Which of the following best describes the difference between honesty and integrity?</div>
+  <div class="options-list">
+    <label class="option-label"><input type="radio" name="q1" value="a"><div class="option-radio"></div><span class="option-text">Honesty and integrity are the same thing and both mean telling the truth</span></label>
+    <label class="option-label"><input type="radio" name="q1" value="b"><div class="option-radio"></div><span class="option-text">Honesty is telling the truth while integrity is doing the right thing even when no one is watching</span></label>
+    <label class="option-label"><input type="radio" name="q1" value="c"><div class="option-radio"></div><span class="option-text">Integrity only applies to leaders while honesty is expected of everyone</span></label>
+    <label class="option-label"><input type="radio" name="q1" value="d"><div class="option-radio"></div><span class="option-text">Honesty is more important than integrity in a professional setting</span></label>
+  </div>
+  <div class="feedback-bubble" id="fb1"></div>
+  <div class="quiz-actions">
+    <button class="btn btn-check" id="check1" onclick="checkAnswer(1,'b','Correct. Honesty is about telling the truth. Integrity goes further by requiring you to act on your values even when no one is holding you accountable.')">Check Answer</button>
+    <button class="btn btn-next" id="next1" onclick="goToQuestion(2)">Next Question</button>
+  </div>
+</div>
+
+<div class="question-block" id="q2">
+  <div class="question-number">Question 2 of 3</div>
+  <div class="question-text">Trust in leadership is primarily built through which of the following?</div>
+  <div class="options-list">
+    <label class="option-label"><input type="radio" name="q2" value="a"><div class="option-radio"></div><span class="option-text">Seniority and years of experience in a leadership role</span></label>
+    <label class="option-label"><input type="radio" name="q2" value="b"><div class="option-radio"></div><span class="option-text">Consistency of actions, transparency, keeping commitments, and admitting mistakes openly</span></label>
+    <label class="option-label"><input type="radio" name="q2" value="c"><div class="option-radio"></div><span class="option-text">Having a warm and approachable personality that team members respond well to</span></label>
+    <label class="option-label"><input type="radio" name="q2" value="d"><div class="option-radio"></div><span class="option-text">Avoiding conflict and keeping team morale high at all times</span></label>
+  </div>
+  <div class="feedback-bubble" id="fb2"></div>
+  <div class="quiz-actions">
+    <button class="btn btn-check" id="check2" onclick="checkAnswer(2,'b','Correct. Trust is earned through how consistently you show up and follow through, not through how likable or experienced you are.')">Check Answer</button>
+    <button class="btn btn-next" id="next2" onclick="goToQuestion(3)">Next Question</button>
+  </div>
+</div>
+
+<div class="question-block" id="q3">
+  <div class="question-number">Question 3 of 3</div>
+  <div class="question-text">When a leader operates outside of their certified role without disclosing it, as shown in the video, which leadership principle is most directly violated?</div>
+  <div class="options-list">
+    <label class="option-label"><input type="radio" name="q3" value="a"><div class="option-radio"></div><span class="option-text">Time management, because they should have scheduled proper certification beforehand</span></label>
+    <label class="option-label"><input type="radio" name="q3" value="b"><div class="option-radio"></div><span class="option-text">Delegation, because they should have assigned the task to a certified team member</span></label>
+    <label class="option-label"><input type="radio" name="q3" value="c"><div class="option-radio"></div><span class="option-text">Integrity and accountability, because they concealed a limitation rather than being transparent</span></label>
+    <label class="option-label"><input type="radio" name="q3" value="d"><div class="option-radio"></div><span class="option-text">Communication, because they did not inform the team about the situation in advance</span></label>
+  </div>
+  <div class="feedback-bubble" id="fb3"></div>
+  <div class="quiz-actions">
+    <button class="btn btn-check" id="check3" onclick="checkAnswer(3,'c','Correct. Choosing to conceal a limitation rather than own it is a direct failure of both integrity and accountability, the two core principles of this module.')">Check Answer</button>
+    <button class="btn btn-next" id="next3" onclick="showResults()">See My Results</button>
+  </div>
+</div>
+
+<div class="quiz-results" id="quiz-results">
+  <div class="score-circle">
+    <div class="score-number" id="score-number">0/3</div>
+    <div class="score-label">SCORE</div>
+  </div>
+  <div class="results-msg" id="results-msg">Well Done</div>
+  <div class="results-sub" id="results-sub">Review your answers above before completing the survey below.</div>
+  <button class="btn btn-retry" onclick="retryQuiz()">Retake Quiz</button>
+</div>
+```
+
+  </div>
+
+  <!-- SECTION 4: SURVEY -->
+
+  <div class="section-header reveal" id="anchor-4">
+    <div class="section-num">4</div>
+    <div>
+      <div class="section-title">Session Feedback</div>
+      <div class="section-subtitle">Your input helps us improve future training sessions</div>
+    </div>
+  </div>
+
+  <div class="survey-card reveal">
+    <div id="survey-form">
+      <div class="survey-field">
+        <label class="survey-label">1. Overall, how would you rate this module? <span>*</span></label>
+        <div class="star-rating">
+          <input type="radio" name="rating" id="s5" value="5"><label for="s5">&#9733;</label>
+          <input type="radio" name="rating" id="s4" value="4"><label for="s4">&#9733;</label>
+          <input type="radio" name="rating" id="s3" value="3"><label for="s3">&#9733;</label>
+          <input type="radio" name="rating" id="s2" value="2"><label for="s2">&#9733;</label>
+          <input type="radio" name="rating" id="s1" value="1"><label for="s1">&#9733;</label>
+        </div>
+      </div>
+      <div class="survey-field">
+        <label class="survey-label">2. How clearly was the content presented? <span>*</span></label>
+        <div class="s-row">
+          <input type="radio" name="clarity" id="c1" value="1"><label class="scale-btn" for="c1">1</label>
+          <input type="radio" name="clarity" id="c2" value="2"><label class="scale-btn" for="c2">2</label>
+          <input type="radio" name="clarity" id="c3" value="3"><label class="scale-btn" for="c3">3</label>
+          <input type="radio" name="clarity" id="c4" value="4"><label class="scale-btn" for="c4">4</label>
+          <input type="radio" name="clarity" id="c5" value="5"><label class="scale-btn" for="c5">5</label>
+        </div>
+        <div class="s-labels"><span>Not clear at all</span><span>Very clear</span></div>
+      </div>
+      <div class="survey-field">
+        <label class="survey-label">3. Which part of this module was most valuable to you?</label>
+        <div class="checkbox-grid">
+          <label class="check-label"><input type="checkbox" name="valuable" value="integrity"> Why integrity matters</label>
+          <label class="check-label"><input type="checkbox" name="valuable" value="trust"> Building trust</label>
+          <label class="check-label"><input type="checkbox" name="valuable" value="ethical"> Ethical decision-making</label>
+          <label class="check-label"><input type="checkbox" name="valuable" value="accountability"> Accountability</label>
+          <label class="check-label"><input type="checkbox" name="valuable" value="video"> The video example</label>
+        </div>
+      </div>
+      <div class="survey-field">
+        <label class="survey-label">4. What is one thing you will apply from this module in your work?</label>
+        <textarea class="survey-textarea" name="apply" placeholder="Share your thoughts here..."></textarea>
+      </div>
+      <div class="survey-field" style="margin-bottom:0">
+        <label class="survey-label">5. Any suggestions for improving this training?</label>
+        <textarea class="survey-textarea" name="suggestions" placeholder="Optional. All feedback is welcome."></textarea>
+      </div>
+      <div class="survey-submit-row">
+        <button class="btn btn-submit" onclick="submitSurvey()">Submit Feedback</button>
+      </div>
+    </div>
+    <div class="survey-success" id="survey-success">
+      <div class="success-check">&#10003;</div>
+      <h3>Thank You for Your Feedback</h3>
+      <p>Your response has been recorded. We appreciate you helping us improve this program.</p>
+    </div>
+  </div>
+
+</div>
+
+<div class="page-footer">
+  <strong>Regional Eligibility Specialist Training Program</strong> &nbsp;|&nbsp; Module 8 of 9
+</div>
+
+<script>
+  // ── SCROLL REVEAL ──
+  var revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  var revealObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(function(el) { revealObserver.observe(el); });
+
+  // ── STEPPER ──
+  var anchors = ['anchor-1','anchor-2','anchor-3','anchor-4'];
+  var stepperObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        var idx = anchors.indexOf(entry.target.id) + 1;
+        for (var i = 1; i <= 4; i++) {
+          var s = document.getElementById('step-' + i);
+          var dot = s.querySelector('.step-dot');
+          s.classList.remove('active','done');
+          if (i < idx) {
+            s.classList.add('done');
+            dot.innerHTML = '&#10003;';
+            if (i <= 3) document.getElementById('conn-' + i).style.width = '100%';
+          } else if (i === idx) {
+            s.classList.add('active');
+            dot.innerHTML = i;
+          } else {
+            dot.innerHTML = i;
+          }
+        }
+      }
+    });
+  }, { threshold: 0.3 });
+  anchors.forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) stepperObserver.observe(el);
+  });
+
+  // ── QUIZ ──
+  var scores = { 1: null, 2: null, 3: null };
+
+  function checkAnswer(qNum, correct, msg) {
+    var sel = document.querySelector('input[name="q' + qNum + '"]:checked');
+    if (!sel) { alert('Please select an answer before checking.'); return; }
+    document.querySelectorAll('#q' + qNum + ' .option-label').forEach(function(l) {
+      l.style.pointerEvents = 'none';
+      var v = l.querySelector('input').value;
+      if (v === correct) l.classList.add('correct');
+      else if (l.querySelector('input').checked) l.classList.add('incorrect');
+    });
+    var ok = sel.value === correct;
+    scores[qNum] = ok;
+    var fb = document.getElementById('fb' + qNum);
+    fb.className = 'feedback-bubble show ' + (ok ? 'correct-fb' : 'incorrect-fb');
+    fb.innerHTML = ok ? ('&#10003; ' + msg) : ('&#10007; Not quite. ' + msg);
+    document.getElementById('check' + qNum).disabled = true;
+    document.getElementById('next' + qNum).classList.add('show');
+  }
+
+  function goToQuestion(num) {
+    document.querySelectorAll('.question-block').forEach(function(b) { b.classList.remove('active'); });
+    document.getElementById('q' + num).classList.add('active');
+    updateProgress(num);
+  }
+
+  function updateProgress(cur) {
+    for (var i = 1; i <= 3; i++) {
+      var d = document.getElementById('dot-' + i);
+      d.className = 'quiz-progress-dot';
+      if (i < cur) d.classList.add('done');
+      else if (i === cur) d.classList.add('active');
+    }
+  }
+
+  function showResults() {
+    document.querySelectorAll('.question-block').forEach(function(b) { b.classList.remove('active'); });
+    var n = Object.values(scores).filter(Boolean).length;
+    document.getElementById('score-number').textContent = n + '/3';
+    var msgs = [
+      ['Keep at It', 'Review the lesson content and try again.'],
+      ['Good Effort', 'You are getting there. Review what you missed and try again.'],
+      ['Well Done', 'Solid understanding. Review any missed questions before moving on.'],
+      ['Excellent Work', 'You have a strong grasp of this material.']
+    ];
+    document.getElementById('results-msg').textContent = msgs[n][0];
+    document.getElementById('results-sub').textContent = msgs[n][1];
+    document.getElementById('quiz-results').classList.add('show');
+    updateProgress(4);
+  }
+
+  function retryQuiz() {
+    scores = { 1: null, 2: null, 3: null };
+    for (var i = 1; i <= 3; i++) {
+      document.querySelectorAll('input[name="q' + i + '"]').forEach(function(r) { r.checked = false; });
+      document.querySelectorAll('#q' + i + ' .option-label').forEach(function(l) { l.classList.remove('correct','incorrect'); l.style.pointerEvents = ''; });
+      document.getElementById('fb' + i).className = 'feedback-bubble';
+      document.getElementById('check' + i).disabled = false;
+      document.getElementById('next' + i).classList.remove('show');
+    }
+    document.getElementById('quiz-results').classList.remove('show');
+    goToQuestion(1);
+  }
+
+  function submitSurvey() {
+    if (!document.querySelector('input[name="rating"]:checked') || !document.querySelector('input[name="clarity"]:checked')) {
+      alert('Please complete the required fields before submitting.');
+      return;
+    }
+    document.getElementById('survey-form').style.display = 'none';
+    document.getElementById('survey-success').classList.add('show');
+  }
+
+  // ── AUTO RESIZE FOR GOOGLE SITES ──
+  function sendHeight() {
+    var h = document.documentElement.scrollHeight;
+    window.parent.postMessage({ type: 'resize', height: h }, '*');
+  }
+  window.addEventListener('load', sendHeight);
+  window.addEventListener('resize', sendHeight);
+  new MutationObserver(sendHeight).observe(document.body, { childList: true, subtree: true, attributes: true });
+</script>
+
+</body>
+</html>

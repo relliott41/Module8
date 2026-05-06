@@ -137,7 +137,7 @@ transition: width 0.6s ease;
 .hero {
 background: linear-gradient(135deg, #1a2744 0%, #2c3e6b 60%, #1a2744 100%);
 color: white;
-padding: 56px 40px 48px;
+padding: 72px 60px 60px;
 text-align: center;
 position: relative;
 overflow: hidden;
@@ -163,7 +163,7 @@ animation: fadeDown 0.7s ease both;
 }
 .hero h1 {
 font-family: ‘Playfair Display’, serif;
-font-size: clamp(28px, 5vw, 42px);
+font-size: clamp(32px, 5vw, 52px);
 font-weight: 700;
 line-height: 1.2;
 margin-bottom: 12px;
@@ -216,7 +216,7 @@ to { transform: scaleX(1); }
 }
 
 /* ── LAYOUT ── */
-.page-content { max-width: 860px; margin: 0 auto; padding: 0 24px 60px; }
+.page-content { max-width: 1100px; margin: 0 auto; padding: 0 40px 60px; }
 
 .section-header { display: flex; align-items: center; gap: 14px; margin: 52px 0 22px; }
 .section-num {
@@ -230,8 +230,8 @@ display: flex; align-items: center; justify-content: center;
 flex-shrink: 0;
 box-shadow: 0 0 0 4px rgba(26,39,68,0.1);
 }
-.section-title { font-family: ‘Playfair Display’, serif; font-size: 22px; font-weight: 600; color: var(–navy); }
-.section-subtitle { font-size: 13px; color: var(–muted); margin-top: 2px; }
+.section-title { font-family: ‘Playfair Display’, serif; font-size: 26px; font-weight: 600; color: var(–navy); }
+.section-subtitle { font-size: 15px; color: var(–muted); margin-top: 2px; }
 
 /* ── LESSON ── */
 .lesson-card {
@@ -241,13 +241,13 @@ border-radius: 14px;
 overflow: hidden;
 box-shadow: 0 2px 20px rgba(26,39,68,0.08);
 }
-.lesson-intro { background: var(–navy); color: white; padding: 24px 28px; }
-.lesson-intro-text { font-size: 15px; line-height: 1.85; color: rgba(255,255,255,0.88); font-weight: 300; }
+.lesson-intro { background: var(–navy); color: white; padding: 28px 36px; }
+.lesson-intro-text { font-size: 17px; line-height: 1.85; color: rgba(255,255,255,0.88); font-weight: 300; }
 .lesson-intro-text strong { color: var(–gold); font-weight: 700; }
 
 .concept-grid { display: grid; grid-template-columns: 1fr 1fr; }
 .concept-block {
-padding: 24px 26px;
+padding: 28px 30px;
 border-right: 1px solid var(–border);
 border-bottom: 1px solid var(–border);
 background: white;
@@ -266,8 +266,8 @@ display: flex; align-items: center; justify-content: center;
 .bg-blue { background: var(–blue-soft); }
 .bg-green { background: #e8f5ee; }
 .bg-red { background: #fdf0f0; }
-.concept-block h3 { font-family: ‘Playfair Display’, serif; font-size: 16px; font-weight: 600; color: var(–navy); margin-bottom: 8px; }
-.concept-block p { font-size: 13.5px; color: #444; line-height: 1.65; }
+.concept-block h3 { font-family: ‘Playfair Display’, serif; font-size: 18px; font-weight: 600; color: var(–navy); margin-bottom: 8px; }
+.concept-block p { font-size: 15px; color: #444; line-height: 1.65; }
 
 .trust-visual { background: var(–warm-gray); border-top: 1px solid var(–border); padding: 28px 28px 24px; }
 .trust-visual-title { font-weight: 700; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(–navy); margin-bottom: 18px; text-align: center; }
@@ -310,7 +310,7 @@ background: var(–warm-gray);
 .video-meta-title { font-weight: 700; font-size: 15px; color: var(–navy); }
 .video-duration { background: var(–navy); color: white; font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 20px; white-space: nowrap; }
 .video-desc { padding: 22px 24px; background: white; }
-.video-desc p { font-size: 14.5px; color: var(–text); line-height: 1.8; }
+.video-desc p { font-size: 16px; color: var(–text); line-height: 1.8; }
 
 .integrity-scale { background: var(–warm-gray); border-radius: 10px; padding: 18px 20px; margin-top: 18px; }
 .scale-title-sm { font-weight: 700; font-size: 11px; color: var(–navy); margin-bottom: 14px; text-align: center; letter-spacing: 0.8px; text-transform: uppercase; }
@@ -327,7 +327,7 @@ background: var(–warm-gray);
 .scale-ex .ex-lbl { font-weight: 700; display: block; margin-bottom: 5px; font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; }
 
 /* ── QUIZ ── */
-.quiz-card { background: white; border: 1px solid var(–border); border-radius: 14px; padding: 28px 28px 24px; box-shadow: 0 2px 20px rgba(26,39,68,0.08); }
+.quiz-card { background: white; border: 1px solid var(–border); border-radius: 14px; padding: 36px 36px 28px; box-shadow: 0 2px 20px rgba(26,39,68,0.08); }
 .quiz-progress { display: flex; gap: 8px; margin-bottom: 28px; }
 .quiz-progress-dot { flex: 1; height: 4px; border-radius: 2px; background: var(–border); transition: background 0.3s; }
 .quiz-progress-dot.active { background: var(–gold); }
@@ -339,7 +339,7 @@ from { opacity: 0; transform: translateX(20px); }
 to { opacity: 1; transform: translateX(0); }
 }
 .question-number { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(–gold); margin-bottom: 8px; }
-.question-text { font-family: ‘Playfair Display’, serif; font-size: 19px; color: var(–navy); margin-bottom: 22px; line-height: 1.4; }
+.question-text { font-family: ‘Playfair Display’, serif; font-size: 22px; color: var(–navy); margin-bottom: 22px; line-height: 1.4; }
 .options-list { display: flex; flex-direction: column; gap: 10px; }
 .option-label {
 display: flex; align-items: flex-start; gap: 12px;
@@ -357,7 +357,7 @@ flex-shrink: 0; margin-top: 1px; display: flex; align-items: center; justify-con
 .option-label:has(input:checked) { border-color: var(–navy); background: var(–blue-soft); }
 .option-label.correct { border-color: var(–success) !important; background: #eaf5ee !important; }
 .option-label.incorrect { border-color: var(–error) !important; background: #fdf0f0 !important; }
-.option-text { font-size: 15px; line-height: 1.5; }
+.option-text { font-size: 16px; line-height: 1.5; }
 .feedback-bubble { display: none; margin-top: 16px; padding: 13px 16px; border-radius: 8px; font-size: 14px; font-weight: 600; align-items: center; gap: 8px; }
 .feedback-bubble.show { display: flex; animation: popIn 0.3s ease; }
 @keyframes popIn { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
@@ -390,9 +390,9 @@ animation: bounceIn 0.5s ease;
 .btn-retry:hover { background: var(–border); }
 
 /* ── SURVEY ── */
-.survey-card { background: white; border: 1px solid var(–border); border-radius: 14px; padding: 28px; box-shadow: 0 2px 20px rgba(26,39,68,0.08); }
+.survey-card { background: white; border: 1px solid var(–border); border-radius: 14px; padding: 36px; box-shadow: 0 2px 20px rgba(26,39,68,0.08); }
 .survey-field { margin-bottom: 24px; }
-.survey-label { display: block; font-weight: 700; font-size: 14px; color: var(–navy); margin-bottom: 10px; }
+.survey-label { display: block; font-weight: 700; font-size: 16px; color: var(–navy); margin-bottom: 10px; }
 .survey-label span { color: var(–gold); }
 .star-rating { display: flex; gap: 6px; flex-direction: row-reverse; justify-content: flex-end; }
 .star-rating input { display: none; }
@@ -467,7 +467,7 @@ animation: bounceIn 0.5s ease;
 <!-- HERO -->
 
 <div class="hero">
-  <div class="hero-badge">Module 8 of 9 &nbsp;|&nbsp; Leadership Training</div>
+  <div class="hero-badge">Module 8 of 8 &nbsp;|&nbsp; Leadership Training</div>
   <h1>Ethical Integrity in Training</h1>
   <p>Honesty, Trustworthiness, and Ethics as the foundation of credible leadership</p>
   <div class="hero-line"></div>
@@ -751,7 +751,7 @@ animation: bounceIn 0.5s ease;
 </div>
 
 <div class="page-footer">
-  <strong>Regional Eligibility Specialist Training Program</strong> &nbsp;|&nbsp; Module 8 of 9
+  <strong>Regional Eligibility Specialist Training Program</strong> &nbsp;|&nbsp; Module 8 of 8
 </div>
 
 <script>
